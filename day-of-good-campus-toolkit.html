@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day of Good Campus Playbook — A Public Health Toolkit for Peer-Led Mental Health Promotion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Playfair+Display:ital,wght@0,600;1,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal: #4F9B87;
+    --teal-deep: #3B7E6C;
+    --teal-pale: #E4F1EC;
+    --navy: #16324F;
+    --navy-deep: #0E2338;
+    --paper: #FFFFFF;
+    --ink: #16324F;
+    --ink-soft: #4C6273;
+    --line: #D7E3DE;
+    --shadow: rgba(14,35,56,0.16);
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{ font-family:'Fraunces', serif; letter-spacing:-0.01em; color: var(--navy); }
+  .script{ font-family:'Playfair Display', serif; font-style:italic; font-weight:500; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{ color: inherit; }
+  img{ max-width:100%; display:block; }
+
+  /* dotted texture, echoes the flyer background */
+  .dotted{
+    background-image: radial-gradient(circle, rgba(255,255,255,0.35) 1.5px, transparent 1.5px);
+    background-size: 26px 26px;
+  }
+  .dotted-navy{
+    background-image: radial-gradient(circle, rgba(79,155,135,0.18) 1.5px, transparent 1.5px);
+    background-size: 26px 26px;
+  }
+
+  /* ===== Sticky nav ===== */
+  .topbar{
+    position: sticky; top:0; z-index:60;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 14px 6vw;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand svg{ width:34px; height:34px; }
+  .brand .word{ line-height:1.05; }
+  .brand .word .r1{ font-family:'Playfair Display', serif; font-style:italic; font-size:0.82rem; color: var(--teal-deep); }
+  .brand .word .r2{ font-family:'Fraunces', serif; font-weight:700; font-size:1rem; letter-spacing:0.02em; }
+  .topbar nav{ display:flex; gap: 26px; font-size:0.85rem; font-weight:500; color: var(--ink-soft); }
+  .topbar nav a{ text-decoration:none; transition: color .2s ease; }
+  .topbar nav a:hover{ color: var(--teal-deep); }
+  @media (max-width: 760px){ .topbar nav{ display:none; } }
+
+  /* ===== Hero ===== */
+  .hero{
+    background: linear-gradient(180deg, var(--teal) 0%, var(--teal-deep) 100%);
+    color: #fff;
+    padding: 9vh 8vw 11vh;
+    position: relative;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero .lotus-big{ width:70px; height:70px; margin: 0 auto 20px; opacity:0.95; }
+  .hero .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.16em; text-transform:uppercase;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 18px;
+  }
+  .hero h1{
+    color:#fff;
+    font-size: clamp(2.1rem, 5vw, 3.6rem);
+    font-weight:700;
+    max-width: 20ch;
+    margin: 0 auto 20px;
+    line-height:1.08;
+  }
+  .hero p.sub{
+    max-width: 56ch;
+    margin: 0 auto 36px;
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.92);
+  }
+  .hero .cta-row{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding: 13px 26px;
+    border-radius: 999px;
+    font-weight:600; font-size:0.92rem;
+    text-decoration:none;
+    transition: transform .25s ease, box-shadow .25s ease;
+    border: 1.5px solid transparent;
+    cursor:pointer;
+  }
+  .btn-solid{ background:#fff; color: var(--teal-deep); }
+  .btn-solid:hover{ transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,0.18); }
+  .btn-ghost{ border-color: rgba(255,255,255,0.6); color:#fff; }
+  .btn-ghost:hover{ background: rgba(255,255,255,0.12); }
+  .text-link{
+    color:#fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight:600;
+    font-size:0.95rem;
+    transition: opacity .2s ease;
+    cursor: pointer;
+  }
+  .text-link:hover{ opacity:0.75; }
+  .hero-tagline{
+    margin-top: 46px;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.95);
+    letter-spacing:0.02em;
+  }
+
+  section{ padding: 10vh 8vw; }
+  .eyebrow-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color: var(--teal-deep);
+    margin-bottom: 12px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow-tag::before{ content:''; width:22px; height:1px; background: var(--teal-deep); }
+  .section-title{ font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight:700; margin: 0 0 18px; max-width: 24ch; }
+  .section-lede{ color: var(--ink-soft); max-width: 62ch; font-size: 1.02rem; margin-bottom: 52px; }
+
+  /* ===== Why this toolkit — checklist ===== */
+  .why{ background: var(--teal-pale); }
+  .check-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+  }
+  .check-item{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding: 20px 22px;
+    display:flex; gap:14px; align-items:flex-start;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .check-item:hover{ transform: translateY(-4px); box-shadow: 0 14px 30px var(--shadow); }
+  .check-item .mark{
+    width:28px; height:28px; flex-shrink:0; border-radius:50%;
+    background: var(--teal); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px; font-weight:700;
+  }
+  .check-item .txt{ font-weight:600; font-size:0.95rem; }
+
+  .compare-line{
+    margin-top: 44px;
+    padding: 26px 30px;
+    border-left: 4px solid var(--teal);
+    background: #fff;
+    border-radius: 4px;
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+  .compare-line strong{ color: var(--navy); }
+
+  /* ===== Why it matters ===== */
+  .matters-grid{
+    display:grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items:center;
+  }
+  .matters-grid p{ color: var(--ink-soft); font-size:1.02rem; }
+  .quote-card{
+    position: relative;
+    padding: 6px;
+  }
+  .quote-card .under{
+    position:absolute; inset: 14px -14px -14px 14px;
+    background: var(--navy);
+    border-radius: 12px;
+    z-index:0;
+  }
+  .quote-card .over{
+    position:relative; z-index:1;
+    background:#fff;
+    border-radius:12px;
+    padding: 34px 32px;
+    border: 1px solid var(--line);
+  }
+  .quote-card .over p{
+    font-family:'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight:600;
+    color: var(--navy);
+    line-height:1.4;
+    margin:0;
+  }
+  @media (max-width: 860px){ .matters-grid{ grid-template-columns:1fr; } .quote-card{ margin-top:20px; } }
+
+  /* ===== What's included — accordion cards ===== */
+  .included{ background: #fff; }
+  .card-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .item-card{
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    overflow:hidden;
+    transition: box-shadow .3s ease, border-color .3s ease;
+  }
+  .item-card:hover{ box-shadow: 0 16px 34px var(--shadow); border-color: var(--teal); }
+  .item-card .head{
+    display:flex; align-items:center; gap:14px;
+    padding: 20px 22px;
+    cursor:pointer;
+    user-select:none;
+  }
+  .item-card .head .ico{
+    width:40px; height:40px; border-radius:10px;
+    background: var(--teal-pale);
+    display:flex; align-items:center; justify-content:center;
+    font-size: 19px;
+    flex-shrink:0;
+  }
+  .item-card .head .title{ font-weight:700; font-size:1rem; flex:1; color: var(--navy); }
+  .item-card .head .chev{
+    width:20px; height:20px;
+    transition: transform .3s ease;
+    color: var(--ink-soft);
+    flex-shrink:0;
+  }
+  .item-card.open .head .chev{ transform: rotate(180deg); }
+  .item-card .body{
+    max-height:0;
+    overflow:hidden;
+    transition: max-height .4s ease;
+  }
+  .item-card.open .body{ max-height: 420px; }
+  .item-card .body-inner{
+    padding: 0 22px 22px 76px;
+    color: var(--ink-soft);
+    font-size:0.92rem;
+  }
+  .item-card .body-inner p{ margin: 0 0 12px; }
+  .item-card .body-inner ul{ margin:0; padding-left: 18px; columns: 2; column-gap: 24px; }
+  .item-card .body-inner li{ margin-bottom: 6px; break-inside: avoid; }
+  @media (max-width: 560px){ .item-card .body-inner ul{ columns:1; } }
+
+  /* ===== Public health impact — flow ===== */
+  .impact{ background: var(--navy); color: #fff; }
+  .impact .eyebrow-tag{ color: #9FD1C0; }
+  .impact .eyebrow-tag::before{ background:#9FD1C0; }
+  .impact .section-title{ color:#fff; }
+  .impact .section-lede{ color: rgba(255,255,255,0.72); }
+  .flow{
+    display:flex; flex-wrap:wrap; gap: 0; align-items:center; justify-content:center;
+  }
+  .flow .node{
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-size: 0.88rem;
+    font-weight:600;
+    white-space:nowrap;
+    transition: background .3s ease, transform .3s ease;
+  }
+  .flow .node:hover{ background: var(--teal); transform: translateY(-3px); }
+  .flow .arrow{ color: rgba(255,255,255,0.4); font-size:1.2rem; margin: 0 10px; }
+  .impact-note{
+    margin-top: 40px;
+    text-align:center;
+    color: rgba(255,255,255,0.75);
+    font-size: 0.9rem;
+    max-width: 60ch;
+    margin-left:auto; margin-right:auto;
+  }
+
+  /* ===== Implementation roadmap ===== */
+  .roadmap{ background: var(--teal-pale); }
+  .road-track{
+    display:flex;
+    gap: 0;
+    overflow-x:auto;
+    padding-bottom: 20px;
+    scrollbar-width: thin;
+  }
+  .road-step{
+    min-width: 190px;
+    flex-shrink:0;
+    text-align:center;
+    padding: 0 8px;
+    position:relative;
+  }
+  .road-step .dot{
+    width: 44px; height:44px; border-radius:50%;
+    background:#fff; border: 3px solid var(--teal);
+    color: var(--navy); font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:0.85rem;
+    display:flex; align-items:center; justify-content:center;
+    margin: 0 auto 14px;
+    position:relative; z-index:1;
+  }
+  .road-step .line{
+    position:absolute; top:22px; left:-50%; width:100%; height:2px;
+    background: var(--teal);
+    z-index:0;
+  }
+  .road-step:first-child .line{ display:none; }
+  .road-step .label{ font-weight:600; font-size:0.88rem; color: var(--navy); }
+
+  /* ===== Who is this for ===== */
+  .audience-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+  }
+  .audience-card{
+    text-align:center;
+    padding: 26px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .audience-card:hover{ transform: translateY(-4px); box-shadow: 0 14px 30px var(--shadow); }
+  .audience-card .ico{
+    width:48px; height:48px; margin: 0 auto 14px;
+    background: var(--teal-pale);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 22px;
+  }
+  .audience-card .label{ font-weight:600; font-size:0.9rem; }
+
+  /* ===== Comparison table ===== */
+  .compare{ background:#fff; }
+  .compare-table{
+    width:100%;
+    border-collapse: collapse;
+    font-size:0.95rem;
+  }
+  .compare-table th{
+    text-align:left;
+    padding: 16px 20px;
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    color: var(--navy);
+    border-bottom: 2px solid var(--navy);
+  }
+  .compare-table th:first-child, .compare-table td:first-child{ color: var(--ink-soft); }
+  .compare-table td{
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .compare-table td.arrow{ color: var(--teal-deep); text-align:center; width: 40px; }
+  .compare-table tr td:last-child{ font-weight:600; color: var(--navy); }
+  .compare-table tr:hover td{ background: var(--teal-pale); }
+
+  /* ===== Key takeaway ===== */
+  .takeaway{
+    background: var(--navy);
+    color:#fff;
+    text-align:center;
+    padding: 12vh 8vw;
+  }
+  .takeaway blockquote{
+    margin: 0 auto;
+    max-width: 62ch;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+    line-height:1.5;
+  }
+  .takeaway .rule{ width:50px; height:3px; background: var(--teal); margin: 0 auto 30px; border-radius:2px; }
+
+  /* ===== CTA ===== */
+  .cta{
+    background: var(--teal);
+    color:#fff;
+    text-align:center;
+  }
+  .cta h2{ color:#fff; font-size: clamp(1.6rem,3vw,2.2rem); margin: 0 0 14px; }
+  .cta p{ color: rgba(255,255,255,0.9); max-width:50ch; margin: 0 auto 34px; }
+  .qr-wrap{
+    display:inline-flex; align-items:center; gap: 24px;
+    background:#fff;
+    border-radius: 16px;
+    padding: 22px 28px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .qr-box{
+    width:110px; height:110px;
+    background:
+      repeating-conic-gradient(var(--navy) 0% 25%, #fff 0% 50%) 0 0/16px 16px,
+      #fff;
+    border: 6px solid var(--navy);
+    border-radius: 8px;
+  }
+  .qr-text{ text-align:left; }
+  .qr-text .lbl{ font-size:0.8rem; color: var(--ink-soft); font-family:'IBM Plex Mono',monospace; }
+  .qr-text .link{ font-family:'Fraunces', serif; font-weight:700; color: var(--navy); font-size:1.1rem; }
+
+  footer{
+    background: var(--navy-deep);
+    color: rgba(255,255,255,0.65);
+    padding: 6vh 8vw;
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:16px;
+    font-size:0.82rem;
+  }
+  footer .brand .word .r2{ color:#fff; }
+  footer .brand .word .r1{ color: #9FD1C0; }
+
+  .reveal{ opacity:0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+
+  @media print{
+    .topbar, .btn, .qr-wrap{ box-shadow:none; }
+    section{ padding: 6vh 6vw; }
+    .item-card .body{ max-height:none !important; }
+    .item-card .head .chev{ display:none; }
+    .flow, .road-track{ flex-wrap:wrap; overflow:visible; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M32 8 C24 20, 12 22, 8 30 C18 30, 26 26, 32 18 C38 26, 46 30, 56 30 C52 22, 40 20, 32 8Z" fill="#16324F"/>
+      <path d="M32 20 C28 30, 16 34, 10 40 C22 42, 30 38, 32 30 C34 38, 42 42, 54 40 C48 34, 36 30, 32 20Z" fill="#16324F"/>
+    </svg>
+    <div class="word">
+      <div class="r1">day of good</div>
+      <div class="r2">CAMPUS PLAYBOOK</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#included">What's Included</a>
+    <a href="#audience">Who It's For</a>
+    <a href="#cta">Get the Toolkit</a>
+  </nav>
+</div>
+
+<section class="hero dotted">
+  <svg class="lotus-big" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M32 8 C24 20, 12 22, 8 30 C18 30, 26 26, 32 18 C38 26, 46 30, 56 30 C52 22, 40 20, 32 8Z" fill="#fff"/>
+    <path d="M32 20 C28 30, 16 34, 10 40 C22 42, 30 38, 32 30 C34 38, 42 42, 54 40 C48 34, 36 30, 32 20Z" fill="#fff"/>
+  </svg>
+  <div class="eyebrow">A Public Health Toolkit for Peer-Led Mental Health Promotion</div>
+  <h1>Day of Good Campus Playbook</h1>
+  <p class="sub">A standardized, evidence-informed framework that helps colleges and universities design, implement, evaluate, and sustain a peer-led mental health promotion initiative — every year, on every campus.</p>
+  <div class="cta-row">
+    <span class="text-link" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Request the Toolkit</span>
+    <span class="text-link" onclick="document.getElementById('included').scrollIntoView({behavior:'smooth'})">See What's Included</span>
+  </div>
+  <div class="hero-tagline">Wherever Your Campus Is. However You Implement It. Do Something Good.</div>
+</section>
+
+<section class="why reveal" id="why">
+  <div class="eyebrow-tag">Why This Toolkit</div>
+  <h2 class="section-title">Most campuses organize wellness events. Very few build a program.</h2>
+  <p class="section-lede">A single day of kindness is meaningful — but without structure, it depends entirely on whichever student leader is running it that year. This toolkit turns that day into something a campus can rely on.</p>
+</section>
+
+<section class="matters reveal" id="matters">
+  <div class="matters-grid">
+    <div>
+      <div class="eyebrow-tag">Why It Matters</div>
+      <h2 class="section-title">Mental health promotion shouldn't be reinvented every year.</h2>
+      <p>Instead, universities need a standardized framework that allows successful programs to be consistently implemented, evaluated, improved, and shared across campuses.</p>
+      <p>The Day of Good Toolkit transforms a single event into a scalable public health intervention — one that a new student leader can pick up and run with, without starting from zero.</p>
+    </div>
+    <div class="quote-card">
+      <div class="under"></div>
+      <div class="over">
+        <p>"Doing good is easy — building a program that keeps doing good, year after year, is the harder and more important part."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="included reveal" id="included">
+  <div class="eyebrow-tag">What's Included</div>
+  <h2 class="section-title">Eleven modules, one implementation package</h2>
+  <p class="section-lede">Click any module to preview what's inside. Every component is designed to be adopted as-is or adapted to your campus's bandwidth.</p>
+
+  <div class="card-grid" id="cardGrid">
+
+    <div class="item-card">
+      <div class="head"><div class="ico">📖</div><div class="title">Implementation Guide</div><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="body"><div class="body-inner">
+        <p>A comprehensive planning guide covering every phase of implementation, from initial planning through post-event evaluation.</p>
+        <ul><li>Planning timeline</li><li>Roles and responsibilities</li><li>Campus partnerships</li><li>Logistics</li><li>Risk management</li><li>Accessibility</li><li>Budget planning</li><li>Event setup</li><li>Post-event follow-up</li></ul>
+      </div></div>
+    </div>
+
+    <div class="item-card">
+      <div class="head"><div class="ico">📋</div><div class="title">Standard Operating Procedures</div><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="body"><div class="body-inner">
+        <p>Detailed operational procedures that ensure every campus can implement the program consistently.</p>
+        <ul><li>Volunteer coordination</li><li>Event setup</li><li>Resource distribution</li><li>Safety protocols</li><li>Emergency procedures</li><li>Documentation</li><li>Quality assurance</li></ul>
+      </div></div>
+    </div>
+
+    <div class="item-card">
+      <div class="head"><div class="ico">🎓</div><div class="title">Peer Leader Training Manual</div><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="body"><div class="body-inner">
+        <p>Training curriculum designed for student volunteers leading Day of Good activities on their campus.</p>
+        <ul><li>Mental health literacy</li><li>Active listening</li><li>Empathy</li><li>Resource navigation</li><li>Peer support</li><li>Knowing boundaries</li><li>Suicide prevention awareness</li><li>Recognizing crisis situations</li><li>Referral procedures</li><li>Communication skills</li></ul>
+      </div></div>
+    </div>
+
+    <div class="item-card">
+      <div class="head"><div class="ico">💬</div><div class="title">Evidence-Based Messaging Library</div><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="body"><div class="body-inner">
+        <p>Ready-to-use messaging supported by public health research, so no campus has to write it from scratch.</p>
+        <ul><li>Mental health literacy</li><li>Help-seeking</li><li>Stress management</li><li>Belonging</li><li>Social connectedness</li><li>Kindness</li><li>Burnout</li><li>Resilience</li><li>988 awareness</li><li>Campus resources</li><li>Reducing stigma</li></ul>
+      </div></div>
+    </div>
+
+    <div class="item-card">
+      <div class="head"><div class="ico">🎯</div><div class="title">Event Activity Playbook</div><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="body"><div class="body-inner">
+        <p>A library of interactive engagement activities that can be run on any budget, in any space.</p>
+        <ul><li>Chalk affirmations</li><li>Gratitude wall</li><li>Kindness challenge</li><li>Conversation cards</li><li>Reflection station</li><li>Wellness passport</li><li>Resource scavenger hunt</li><li>Photo booth</li><li>Peer conversation tables</li><li>Acts of kindness wall</li></ul>
+      </div></div>
+    </div>
+
+    <div class="item-card">
+      <div class="head"><div class="ico">📣</div><div class="title">Marketing &amp; Communications Toolkit</div><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="body"><div class="body-inner">
+        <p>Editable materials to promote the day across every channel your campus already uses.</p>
+        <ul><li>Flyers</li><li>Posters</li><li>Instagram templates</li><li>Stories</li><li>Email templates</li><li>Digital signage</li><li>Website graphics</li><li>Presentation slides</li><li>Volunteer recruitment materials</li><li>Press release template</li></ul>
+      </div></div>
+    </div>
+
+    <div class="item-card">
+      <div class="head"><div class="ico">🧰</div><div class="title">Resource Navigation Package</div><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="body"><div class="body-inner">
+        <p>Ready-made materials that help students connect with the support that already exists on and off campus.</p>
+        <ul><li>Campus counseling</li><li>988</li><li>Emergency contacts</li><li>Peer organizations</li><li>Community resources</li><li>Academic support</li><li>Basic needs</li><li>Identity-based resources</li><li>Wellness apps</li><li>QR code resource directory</li></ul>
+      </div></div>
+    </div>
+
+    <div class="item-card">
+      <div class="head"><div class="ico">📊</div><div class="title">Evaluation &amp; Assessment Toolkit</div><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="body"><div class="body-inner">
+        <p>Evidence-based evaluation methods that give campus leadership real data on impact, not just attendance.</p>
+        <ul><li>Attendance</li><li>Student engagement</li><li>Mental health literacy</li><li>Resource awareness</li><li>Help-seeking intentions</li><li>Volunteer experience</li><li>Community reach</li><li>Satisfaction</li><li>Program fidelity</li></ul>
+      </div></div>
+    </div>
+
+    <div class="item-card">
+      <div class="head"><div class="ico">📈</div><div class="title">Continuous Improvement Framework</div><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="body"><div class="body-inner">
+        <p>A structure for making each year's Day of Good better than the last, without losing institutional knowledge.</p>
+        <ul><li>Annual review</li><li>Feedback collection</li><li>Lessons learned</li><li>Implementation reflection</li><li>Outcome dashboard</li><li>Recommendations</li><li>Action planning</li><li>Quality improvement cycle</li></ul>
+      </div></div>
+    </div>
+
+    <div class="item-card">
+      <div class="head"><div class="ico">🌍</div><div class="title">National Dissemination Package</div><svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="body"><div class="body-inner">
+        <p>Everything needed to bring the program to a new campus and keep it consistent across a network of schools.</p>
+        <ul><li>Campus readiness checklist</li><li>Implementation checklist</li><li>Sample timeline</li><li>Planning calendar</li><li>Budget worksheet</li><li>FAQ</li><li>Facilitator guide</li><li>Replication guide</li><li>Case studies</li><li>Launch checklist</li></ul>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+<section class="audience reveal" id="audience">
+  <div class="eyebrow-tag">Who Is This For</div>
+  <h2 class="section-title">Built for the people who make campus mental health programs happen</h2>
+  <div class="audience-grid">
+    <div class="audience-card"><div class="ico">🏛️</div><div class="label">Universities</div></div>
+    <div class="audience-card"><div class="ico">🤝</div><div class="label">Student Affairs</div></div>
+    <div class="audience-card"><div class="ico">🧠</div><div class="label">Counseling Centers</div></div>
+    <div class="audience-card"><div class="ico">🩺</div><div class="label">Public Health Programs</div></div>
+    <div class="audience-card"><div class="ico">🌱</div><div class="label">Active Minds Chapters</div></div>
+    <div class="audience-card"><div class="ico">🎓</div><div class="label">Student Leaders</div></div>
+    <div class="audience-card"><div class="ico">🏘️</div><div class="label">Community Organizations</div></div>
+    <div class="audience-card"><div class="ico">💛</div><div class="label">Mental Health Advocates</div></div>
+  </div>
+</section>
+
+<section class="compare reveal" id="compare">
+  <div class="eyebrow-tag">Why This Is Different</div>
+  <h2 class="section-title">From a one-day event to a public health program</h2>
+  <table class="compare-table">
+    <thead>
+      <tr><th>Traditional Campus Event</th><th></th><th>Day of Good Toolkit</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>One-day event</td><td class="arrow">→</td><td>Sustainable annual program</td></tr>
+      <tr><td>Volunteer experience</td><td class="arrow">→</td><td>Structured peer leadership</td></tr>
+      <tr><td>Local planning</td><td class="arrow">→</td><td>Standardized implementation</td></tr>
+      <tr><td>Awareness</td><td class="arrow">→</td><td>Measurable outcomes</td></tr>
+      <tr><td>Activities</td><td class="arrow">→</td><td>Evidence-informed intervention</td></tr>
+      <tr><td>No evaluation</td><td class="arrow">→</td><td>Built-in assessment</td></tr>
+      <tr><td>Limited sharing</td><td class="arrow">→</td><td>National dissemination</td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+
+<section class="cta reveal" id="cta">
+  <h2>Bring the Day of Good to your campus</h2>
+  <p>Scan the code to access the complete toolkit — implementation guide, training materials, messaging library, and evaluation resources. (coming soon!)</p>
+  <div class="qr-wrap">
+    <div class="qr-box"></div>
+    <div class="qr-text">
+      <div class="lbl">ACCESS THE FULL TOOLKIT</div>
+      <div class="link">tinyurl.com/DoGCampusToolkit</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+      <path d="M32 8 C24 20, 12 22, 8 30 C18 30, 26 26, 32 18 C38 26, 46 30, 56 30 C52 22, 40 20, 32 8Z" fill="#fff"/>
+      <path d="M32 20 C28 30, 16 34, 10 40 C22 42, 30 38, 32 30 C34 38, 42 42, 54 40 C48 34, 36 30, 32 20Z" fill="#fff"/>
+    </svg>
+    <div class="word"><div class="r1">day of good</div><div class="r2">CAMPUS PLAYBOOK</div></div>
+  </div>
+  <div>Wherever Your Campus Is. However You Implement It. Do Something Good.</div>
+</footer>
+
+<script>
+  // accordion
+  document.querySelectorAll('.item-card .head').forEach(head => {
+    head.addEventListener('click', () => {
+      const card = head.parentElement;
+      const wasOpen = card.classList.contains('open');
+      card.parentElement.querySelectorAll('.item-card').forEach(c => c.classList.remove('open'));
+      if(!wasOpen) card.classList.add('open');
+    });
+  });
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
